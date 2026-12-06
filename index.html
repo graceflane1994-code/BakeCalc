@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-HK">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#261E19" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="BakeCalc" />
+  <link rel="icon" type="image/svg+xml" href="icon.svg" />
+  <link rel="manifest" href="manifest.json" />
+  <title>BakeCalc｜烘焙店記帳定價與成本管理系統</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Mobile overlay -->
+    <div id="sidebarOverlay" class="sidebar-overlay"></div>
+
+    <!-- Sidebar -->
+    <aside id="sidebar" class="sidebar">
+      <div class="sidebar-brand">
+        <div class="brand-icon">🥐</div>
+        <div>
+          <div id="shopNameDisplay" class="brand-title">BakeCalc</div>
+          <div class="brand-subtitle">記帳 · 定價 · 三級成本管理 (HK$)</div>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav" id="sidebarNav">
+        <div class="nav-group-label">營運總覽</div>
+        <button class="nav-item active" data-tab="dashboard">
+          <span class="nav-icon">📊</span>
+          <span>儀表板總覽</span>
+        </button>
+
+        <div class="nav-group-label">基礎成本資料庫</div>
+        <button class="nav-item" data-tab="ingredients">
+          <span class="nav-icon">🌾</span>
+          <span>1. 原料庫</span>
+          <span class="nav-badge" id="badge-ingredients">0</span>
+        </button>
+        <button class="nav-item" data-tab="packaging">
+          <span class="nav-icon">📦</span>
+          <span>2. 包材庫</span>
+          <span class="nav-badge" id="badge-packaging">0</span>
+        </button>
+        <button class="nav-item" data-tab="doughs">
+          <span class="nav-icon">🥣</span>
+          <span>3. 麵團與夾餡庫</span>
+          <span class="nav-badge" id="badge-doughs">0</span>
+        </button>
+
+        <div class="nav-group-label">成品核算與定價</div>
+        <button class="nav-item" data-tab="products">
+          <span class="nav-icon">🧁</span>
+          <span>4. 產品成本與定價</span>
+          <span class="nav-badge" id="badge-products">0</span>
+        </button>
+        <button class="nav-item" data-tab="fixed">
+          <span class="nav-icon">🏪</span>
+          <span>5. 固定成本庫</span>
+          <span class="nav-badge" id="badge-fixed">0</span>
+        </button>
+
+        <div class="nav-group-label">門市財務</div>
+        <button class="nav-item" data-tab="ledger">
+          <span class="nav-icon">📒</span>
+          <span>6. 日常記帳</span>
+          <span class="nav-badge" id="badge-ledger">0</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <button id="btnExportExcel" class="sidebar-action-btn primary">
+          <span>📥</span>
+          <span>匯出 Excel (.xlsx)</span>
+        </button>
+        <button id="btnBackupModal" class="sidebar-action-btn">
+          <span>💾</span>
+          <span>匯入與備份</span>
+        </button>
+        <button id="btnHelpModal" class="sidebar-action-btn">
+          <span>📖</span>
+          <span>使用步驟說明</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Area -->
+    <div class="main-wrap">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button id="mobileMenuBtn" class="mobile-menu-btn" aria-label="開啟選單">☰</button>
+          <h1 id="pageTitle" class="page-title">儀表板總覽</h1>
+          <span id="pageStepPill" class="page-step-pill" style="display:none;"></span>
+        </div>
+        <div class="topbar-right">
+          <span id="saveStatus" class="save-status">● 已自動儲存於本機</span>
+          <div id="topbarActions" class="topbar-actions">
+            <button id="readonlyQuickPill" class="readonly-pill" style="display:none;" title="點擊解除唯讀鎖定">
+              <span>🔒</span><span>唯讀中</span>
+            </button>
+            <button id="btnOpenSettings" class="settings-trigger-btn" title="介面顯示與系統設定">
+              <span>⚙️</span><span class="btn-label">介面設定</span>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <main id="mainContent" class="content"></main>
+    </div>
+  </div>
+
+  <!-- Generic Modal -->
+  <div id="modalBackdrop" class="modal-backdrop">
+    <div id="modalBox" class="modal-box">
+      <div class="modal-header">
+        <h3 id="modalTitle" class="modal-title">標題</h3>
+        <button id="modalCloseBtn" class="modal-close" aria-label="關閉">×</button>
+      </div>
+      <div id="modalBody" class="modal-body"></div>
+      <div id="modalFooter" class="modal-footer"></div>
+    </div>
+  </div>
+
+  <!-- Settings Slide-Over Drawer -->
+  <div id="settingsDrawerBackdrop" class="drawer-backdrop">
+    <aside class="settings-drawer" role="dialog" aria-label="介面與系統設定">
+      <div class="drawer-header">
+        <h3>⚙️ 介面與系統設定</h3>
+        <button id="settingsCloseBtn" class="modal-close" aria-label="關閉">×</button>
+      </div>
+      <div id="settingsDrawerBody" class="drawer-body"></div>
+      <div class="drawer-footer">
+        <button id="btnResetUiPrefs" class="btn btn-sm">恢復預設介面</button>
+        <button id="btnDoneSettings" class="btn btn-primary btn-sm">完成</button>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toastContainer" class="toast-container"></div>
+
+  <!-- Hidden file inputs for import -->
+  <input type="file" id="jsonImportInput" accept=".json" style="display:none;" />
+  <input type="file" id="excelImportInput" accept=".xlsx,.csv" style="display:none;" />
+
+  <script src="js/data.js"></script>
+  <script src="js/calc.js"></script>
+  <script src="js/charts.js"></script>
+  <script src="js/xlsx-util.js"></script>
+  <script src="js/views-libraries.js"></script>
+  <script src="js/views-costing.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

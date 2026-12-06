@@ -1,0 +1,10 @@
+# 避免不小心將私人的帳本備份與 Excel 報表上傳至公開 GitHub
+*.xlsx
+*.xls
+*.csv
+*_backup_*.json
+
+# 系統雜檔
+.DS_Store
+Thumbs.db
+desktop.ini

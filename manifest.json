@@ -1,0 +1,15 @@
+{
+  "name": "BakeCalc｜烘焙店記帳定價與成本管理系統",
+  "short_name": "BakeCalc",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#FAF7F2",
+  "theme_color": "#261E19",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}
