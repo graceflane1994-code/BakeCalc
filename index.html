@@ -2088,6 +2088,375 @@ html[data-theme="dark"] .cost-mini-box.total {
   }
 }
 
+/* ==========================================================================
+   Optimized Sidebar: Collapse Mode, User Switcher, Compact Footer
+   ========================================================================== */
+.sidebar {
+  transition: width 0.2s ease, transform 0.22s ease, visibility 0.22s ease;
+}
+.main-wrap {
+  transition: margin-left 0.2s ease;
+}
+
+.brand-text {
+  min-width: 0;
+  flex: 1;
+}
+
+.sidebar-collapse-btn {
+  width: 28px;
+  height: 28px;
+  border-radius: 7px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.06);
+  color: #E5D9CC;
+  font-size: 14px;
+  line-height: 1;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+.sidebar-collapse-btn:hover {
+  background: rgba(255, 255, 255, 0.16);
+  color: #FFFFFF;
+}
+
+.sidebar-user-wrap {
+  padding: 10px 12px 6px;
+}
+
+.sidebar-user-card {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 10px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.06);
+  color: #FFF9F2;
+  cursor: pointer;
+  text-align: left;
+  font-family: inherit;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+.sidebar-user-card:hover {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: rgba(255, 255, 255, 0.24);
+}
+.user-avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 9px;
+  background: rgba(255, 255, 255, 0.12);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 17px;
+  flex-shrink: 0;
+}
+.user-meta {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  flex: 1;
+}
+.user-name {
+  font-size: 13px;
+  font-weight: 700;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.user-role {
+  font-size: 11px;
+  color: var(--text-on-dark-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.user-caret {
+  color: var(--text-on-dark-muted);
+  font-size: 12px;
+  flex-shrink: 0;
+}
+
+.sidebar-footer-mini {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+}
+.sidebar-mini-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 7px 4px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.05);
+  color: #E5D9CC;
+  font-size: 11.5px;
+  font-weight: 500;
+  cursor: pointer;
+  font-family: inherit;
+  transition: background 0.15s ease;
+}
+.sidebar-mini-btn:hover {
+  background: rgba(255, 255, 255, 0.14);
+  color: #FFFFFF;
+}
+
+/* Desktop Collapsed Sidebar (width 68px) */
+@media (min-width: 821px) {
+  html[data-sidebar="collapsed"] .sidebar {
+    width: 68px;
+  }
+  html[data-sidebar="collapsed"] .main-wrap {
+    margin-left: 68px;
+  }
+  html[data-sidebar="collapsed"] .sidebar-brand {
+    padding: 14px 10px;
+    flex-direction: column;
+    gap: 8px;
+  }
+  html[data-sidebar="collapsed"] .brand-text,
+  html[data-sidebar="collapsed"] .nav-group-label,
+  html[data-sidebar="collapsed"] .nav-text,
+  html[data-sidebar="collapsed"] .nav-badge,
+  html[data-sidebar="collapsed"] .user-meta,
+  html[data-sidebar="collapsed"] .user-caret,
+  html[data-sidebar="collapsed"] .footer-label,
+  html[data-sidebar="collapsed"] .mini-label {
+    display: none;
+  }
+  html[data-sidebar="collapsed"] .sidebar-user-wrap {
+    padding: 8px 10px 4px;
+  }
+  html[data-sidebar="collapsed"] .sidebar-user-card {
+    justify-content: center;
+    padding: 6px;
+  }
+  html[data-sidebar="collapsed"] .sidebar-nav {
+    padding: 10px 8px;
+  }
+  html[data-sidebar="collapsed"] .nav-item {
+    justify-content: center;
+    padding: 10px 0;
+  }
+  html[data-sidebar="collapsed"] .sidebar-footer {
+    padding: 10px 8px;
+  }
+  html[data-sidebar="collapsed"] .sidebar-action-btn {
+    padding: 9px 0;
+  }
+  html[data-sidebar="collapsed"] .sidebar-footer-mini {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 820px) {
+  .sidebar-collapse-btn {
+    display: none;
+  }
+}
+
+/* ==========================================================================
+   Mobile Bottom Quick Tab Bar (<= 820px)
+   ========================================================================== */
+.mobile-bottom-nav {
+  display: none;
+}
+
+@media (max-width: 820px) {
+  .mobile-bottom-nav {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 32;
+    background: var(--bg-card);
+    border-top: 1px solid var(--border);
+    box-shadow: 0 -4px 16px rgba(43, 34, 28, 0.08);
+    padding: 6px 4px calc(6px + env(safe-area-inset-bottom, 0px));
+  }
+  .mb-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    padding: 4px 2px;
+    border: none;
+    background: transparent;
+    color: var(--text-muted);
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: inherit;
+    border-radius: 8px;
+  }
+  .mb-item .mb-icon {
+    font-size: 18px;
+    line-height: 1.1;
+  }
+  .mb-item.active {
+    color: var(--accent);
+  }
+  .content {
+    padding-bottom: calc(82px + env(safe-area-inset-bottom, 0px));
+  }
+  .toast-container {
+    bottom: calc(74px + env(safe-area-inset-bottom, 0px));
+  }
+}
+
+/* ==========================================================================
+   Settings Drawer Tabs & User Personal Settings UI
+   ========================================================================== */
+.drawer-tabs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+  padding: 10px 16px;
+  border-bottom: 1px solid var(--border);
+  background: var(--bg-subtle);
+}
+
+.drawer-tab {
+  padding: 8px 10px;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  font-family: inherit;
+  transition: all 0.15s ease;
+}
+
+.drawer-tab.active {
+  background: var(--bg-card);
+  border-color: var(--border-strong);
+  color: var(--accent);
+  box-shadow: var(--shadow-sm);
+}
+
+.user-active-box {
+  background: var(--accent-soft);
+  border: 1px solid var(--accent-border);
+  border-radius: 12px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.user-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.user-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--bg-card);
+}
+
+.user-row.active {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.user-row-avatar {
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  background: var(--bg-subtle);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  flex-shrink: 0;
+}
+
+.user-row-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.user-row-name {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.user-row-sub {
+  font-size: 11.5px;
+  color: var(--text-muted);
+}
+
+.avatar-picker {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  gap: 5px;
+}
+
+.avatar-opt {
+  height: 34px;
+  border-radius: 8px;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-card);
+  font-size: 17px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+}
+
+.avatar-opt.active {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  box-shadow: 0 0 0 2px rgba(184, 107, 53, 0.2);
+}
+
+.create-user-box {
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 14px;
+  background: var(--bg-subtle);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+html[data-theme="dark"] .mobile-bottom-nav {
+  background: #1A1613;
+  border-top-color: var(--border);
+}
+html[data-theme="dark"] .drawer-tab.active {
+  background: #2A231E;
+}
+html[data-theme="dark"] .user-row,
+html[data-theme="dark"] .avatar-opt {
+  background: #251F1B;
+}
+
 </style>
 </head>
 <body>
@@ -2098,70 +2467,82 @@ html[data-theme="dark"] .cost-mini-box.total {
     <!-- Sidebar -->
     <aside id="sidebar" class="sidebar">
       <div class="sidebar-brand">
-        <div class="brand-icon">🥐</div>
-        <div>
+        <div class="brand-icon" title="BakeCalc">🥐</div>
+        <div class="brand-text">
           <div id="shopNameDisplay" class="brand-title">BakeCalc</div>
-          <div class="brand-subtitle">記帳 · 定價 · 三級成本管理 (HK$)</div>
+          <div class="brand-subtitle">成本 · 定價 · 日常記帳</div>
         </div>
+        <button id="sidebarCollapseBtn" class="sidebar-collapse-btn" title="收合 / 展開側邊欄" aria-label="收合或展開側邊欄">«</button>
+      </div>
+
+      <!-- Active User / Ledger Switcher -->
+      <div class="sidebar-user-wrap">
+        <button id="sidebarUserCard" class="sidebar-user-card" title="切換用戶或開啟用戶個人設定">
+          <span id="sidebarUserAvatar" class="user-avatar">👩‍🍳</span>
+          <span class="user-meta">
+            <span id="sidebarUserName" class="user-name">主店帳本</span>
+            <span id="sidebarUserRole" class="user-role">店主 · 獨立計算</span>
+          </span>
+          <span class="user-caret">▾</span>
+        </button>
       </div>
 
       <nav class="sidebar-nav" id="sidebarNav">
-        <div class="nav-group-label">營運總覽</div>
-        <button class="nav-item active" data-tab="dashboard">
+        <div class="nav-group-label">日常營運</div>
+        <button class="nav-item active" data-tab="dashboard" title="儀表板總覽">
           <span class="nav-icon">📊</span>
-          <span>儀表板總覽</span>
+          <span class="nav-text">儀表板總覽</span>
         </button>
-
-        <div class="nav-group-label">基礎成本資料庫</div>
-        <button class="nav-item" data-tab="ingredients">
-          <span class="nav-icon">🌾</span>
-          <span>1. 原料庫</span>
-          <span class="nav-badge" id="badge-ingredients">0</span>
-        </button>
-        <button class="nav-item" data-tab="packaging">
-          <span class="nav-icon">📦</span>
-          <span>2. 包材庫</span>
-          <span class="nav-badge" id="badge-packaging">0</span>
-        </button>
-        <button class="nav-item" data-tab="doughs">
-          <span class="nav-icon">🥣</span>
-          <span>3. 麵團與夾餡庫</span>
-          <span class="nav-badge" id="badge-doughs">0</span>
-        </button>
-
-        <div class="nav-group-label">成品核算與定價</div>
-        <button class="nav-item" data-tab="products">
+        <button class="nav-item" data-tab="products" title="產品成本與定價">
           <span class="nav-icon">🧁</span>
-          <span>4. 產品成本與定價</span>
+          <span class="nav-text">產品成本與定價</span>
           <span class="nav-badge" id="badge-products">0</span>
         </button>
-        <button class="nav-item" data-tab="fixed">
-          <span class="nav-icon">🏪</span>
-          <span>5. 固定成本庫</span>
-          <span class="nav-badge" id="badge-fixed">0</span>
+        <button class="nav-item" data-tab="ledger" title="日常記帳">
+          <span class="nav-icon">📒</span>
+          <span class="nav-text">日常記帳</span>
+          <span class="nav-badge" id="badge-ledger">0</span>
         </button>
 
-        <div class="nav-group-label">門市財務</div>
-        <button class="nav-item" data-tab="ledger">
-          <span class="nav-icon">📒</span>
-          <span>6. 日常記帳</span>
-          <span class="nav-badge" id="badge-ledger">0</span>
+        <div class="nav-group-label">基礎資料庫</div>
+        <button class="nav-item" data-tab="ingredients" title="原料庫">
+          <span class="nav-icon">🌾</span>
+          <span class="nav-text">原料庫</span>
+          <span class="nav-badge" id="badge-ingredients">0</span>
+        </button>
+        <button class="nav-item" data-tab="packaging" title="包材庫">
+          <span class="nav-icon">📦</span>
+          <span class="nav-text">包材庫</span>
+          <span class="nav-badge" id="badge-packaging">0</span>
+        </button>
+        <button class="nav-item" data-tab="doughs" title="麵團與夾餡庫">
+          <span class="nav-icon">🥣</span>
+          <span class="nav-text">麵團與夾餡庫</span>
+          <span class="nav-badge" id="badge-doughs">0</span>
+        </button>
+        <button class="nav-item" data-tab="fixed" title="固定成本庫">
+          <span class="nav-icon">🏪</span>
+          <span class="nav-text">固定成本庫</span>
+          <span class="nav-badge" id="badge-fixed">0</span>
         </button>
       </nav>
 
       <div class="sidebar-footer">
-        <button id="btnExportExcel" class="sidebar-action-btn primary">
-          <span>📥</span>
-          <span>匯出 Excel (.xlsx)</span>
+        <button id="btnExportExcel" class="sidebar-action-btn primary" title="匯出目前用戶 Excel (.xlsx)">
+          <span class="footer-icon">📥</span>
+          <span class="footer-label">匯出 Excel (.xlsx)</span>
         </button>
-        <button id="btnBackupModal" class="sidebar-action-btn">
-          <span>💾</span>
-          <span>匯入與備份</span>
-        </button>
-        <button id="btnHelpModal" class="sidebar-action-btn">
-          <span>📖</span>
-          <span>使用步驟說明</span>
-        </button>
+        <div class="sidebar-footer-mini">
+          <button id="btnBackupModal" class="sidebar-mini-btn" title="匯入與備份">
+            <span>💾</span><span class="mini-label">備份</span>
+          </button>
+          <button id="btnHelpModal" class="sidebar-mini-btn" title="使用步驟說明">
+            <span>📖</span><span class="mini-label">說明</span>
+          </button>
+          <button id="btnSidebarUsers" class="sidebar-mini-btn" title="用戶個人設定">
+            <span>👤</span><span class="mini-label">用戶</span>
+          </button>
+        </div>
       </div>
     </aside>
 
@@ -2174,13 +2555,13 @@ html[data-theme="dark"] .cost-mini-box.total {
           <span id="pageStepPill" class="page-step-pill" style="display:none;"></span>
         </div>
         <div class="topbar-right">
-          <span id="saveStatus" class="save-status">● 已自動儲存於本機</span>
+          <span id="saveStatus" class="save-status">● 已自動儲存</span>
           <div id="topbarActions" class="topbar-actions">
             <button id="readonlyQuickPill" class="readonly-pill" style="display:none;" title="點擊解除唯讀鎖定">
               <span>🔒</span><span>唯讀中</span>
             </button>
-            <button id="btnOpenSettings" class="settings-trigger-btn" title="介面顯示與系統設定">
-              <span>⚙️</span><span class="btn-label">介面設定</span>
+            <button id="btnOpenSettings" class="settings-trigger-btn" title="介面顯示與用戶個人設定">
+              <span>⚙️</span><span class="btn-label">設定</span>
             </button>
           </div>
         </div>
@@ -2188,6 +2569,26 @@ html[data-theme="dark"] .cost-mini-box.total {
 
       <main id="mainContent" class="content"></main>
     </div>
+
+    <!-- Mobile Bottom Quick Tab Bar -->
+    <nav id="mobileBottomNav" class="mobile-bottom-nav" aria-label="手機快捷導覽">
+      <button class="mb-item active" data-mb-tab="dashboard">
+        <span class="mb-icon">📊</span>
+        <span class="mb-label">總覽</span>
+      </button>
+      <button class="mb-item" data-mb-tab="products">
+        <span class="mb-icon">🧁</span>
+        <span class="mb-label">產品</span>
+      </button>
+      <button class="mb-item" data-mb-tab="ledger">
+        <span class="mb-icon">📒</span>
+        <span class="mb-label">記帳</span>
+      </button>
+      <button class="mb-item" data-mb-action="more">
+        <span class="mb-icon">☰</span>
+        <span class="mb-label">更多</span>
+      </button>
+    </nav>
   </div>
 
   <!-- Generic Modal -->
@@ -2202,12 +2603,16 @@ html[data-theme="dark"] .cost-mini-box.total {
     </div>
   </div>
 
-  <!-- Settings Slide-Over Drawer -->
+  <!-- Settings & User Profile Slide-Over Drawer -->
   <div id="settingsDrawerBackdrop" class="drawer-backdrop">
-    <aside class="settings-drawer" role="dialog" aria-label="介面與系統設定">
+    <aside class="settings-drawer" role="dialog" aria-label="設定與用戶管理">
       <div class="drawer-header">
-        <h3>⚙️ 介面與系統設定</h3>
+        <h3>⚙️ 設定與用戶管理</h3>
         <button id="settingsCloseBtn" class="modal-close" aria-label="關閉">×</button>
+      </div>
+      <div class="drawer-tabs" id="settingsDrawerTabs">
+        <button type="button" class="drawer-tab active" data-settings-tab="ui">🎨 介面與偏好</button>
+        <button type="button" class="drawer-tab" data-settings-tab="users">👤 用戶個人設定</button>
       </div>
       <div id="settingsDrawerBody" class="drawer-body"></div>
       <div class="drawer-footer">
@@ -2233,16 +2638,21 @@ html[data-theme="dark"] .cost-mini-box.total {
   'use strict';
 
   const STORAGE_KEY = 'bakery_cost_ledger_hk_v1';
+  const USERS_KEY = 'bakecalc_users_v1';
+  const USER_DATA_PREFIX = 'bakecalc_data_';
   const UI_PREFS_KEY = 'bakery_ui_prefs_v1';
 
+  const USER_AVATARS = ['👩‍🍳', '🧑‍🍳', '👨‍🍳', '🥐', '🧁', '🏪', '📒', '✨'];
+
   const DEFAULT_UI_PREFS = {
-    theme: 'warm',        // 'warm' | 'clean' | 'dark'
-    fontSize: 'normal',   // 'normal' | 'large' | 'xlarge'
+    theme: 'warm',          // 'warm' | 'clean' | 'dark'
+    fontSize: 'normal',     // 'normal' | 'large' | 'xlarge'
     density: 'comfortable', // 'comfortable' | 'compact'
     showGuides: true,
     readOnlyMode: false,
     hapticFeedback: true,
-    soundFeedback: true
+    soundFeedback: true,
+    sidebarCollapsed: false
   };
 
   const INGREDIENT_CATEGORIES = [
@@ -2791,20 +3201,147 @@ html[data-theme="dark"] .cost-mini-box.total {
     };
   }
 
-  function loadState() {
+  function userStorageKey(userId) {
+    return `${USER_DATA_PREFIX}${userId}`;
+  }
+
+  function loadUsersState() {
     try {
-      const raw = localStorage.getItem(STORAGE_KEY);
+      const raw = localStorage.getItem(USERS_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (Array.isArray(parsed.users) && parsed.users.length > 0) {
+          const activeExists = parsed.users.some((u) => u.id === parsed.activeUserId);
+          return {
+            activeUserId: activeExists ? parsed.activeUserId : parsed.users[0].id,
+            users: parsed.users
+          };
+        }
+      }
+    } catch (e) {
+      console.warn('讀取用戶清單失敗，建立預設用戶：', e);
+    }
+
+    // 初始化預設用戶，並無縫遷移舊版單用戶資料
+    const defaultUser = {
+      id: 'usr-default',
+      name: '主店帳本',
+      avatar: '👩‍🍳',
+      role: '店主',
+      createdAt: new Date().toISOString()
+    };
+    const usersState = { activeUserId: defaultUser.id, users: [defaultUser] };
+    saveUsersState(usersState);
+
+    try {
+      const legacyRaw = localStorage.getItem(STORAGE_KEY);
+      if (legacyRaw) {
+        const migrated = normalizeState(JSON.parse(legacyRaw));
+        saveUserData(defaultUser.id, migrated);
+      } else {
+        saveUserData(defaultUser.id, createSeedData());
+      }
+    } catch (e) {
+      saveUserData(defaultUser.id, createSeedData());
+    }
+
+    return usersState;
+  }
+
+  function saveUsersState(usersState) {
+    try {
+      localStorage.setItem(USERS_KEY, JSON.stringify(usersState));
+      return true;
+    } catch (e) {
+      console.error('儲存用戶清單失敗：', e);
+      return false;
+    }
+  }
+
+  function getActiveUser(usersState) {
+    const list = usersState?.users || [];
+    return list.find((u) => u.id === usersState?.activeUserId) || list[0] || null;
+  }
+
+  function loadUserData(userId) {
+    try {
+      const raw = localStorage.getItem(userStorageKey(userId));
       if (!raw) {
-        const seed = createSeedData();
-        saveState(seed);
+        const seed = userId === 'usr-default' ? createSeedData() : createEmptyData();
+        saveUserData(userId, seed);
         return seed;
       }
-      const parsed = JSON.parse(raw);
-      return normalizeState(parsed);
+      return normalizeState(JSON.parse(raw));
     } catch (e) {
-      console.warn('讀取本機資料失敗，將載入示範資料：', e);
-      return createSeedData();
+      console.warn('讀取用戶資料失敗：', e);
+      return createEmptyData();
     }
+  }
+
+  function saveUserData(userId, state) {
+    state.meta.updatedAt = new Date().toISOString();
+    try {
+      localStorage.setItem(userStorageKey(userId), JSON.stringify(state));
+      return true;
+    } catch (e) {
+      console.error('儲存用戶資料失敗：', e);
+      return false;
+    }
+  }
+
+  function createUserProfile(usersState, { name, avatar, role, mode, sourceState }) {
+    const cleanName = String(name || '').trim() || `用戶 ${usersState.users.length + 1}`;
+    const newUser = {
+      id: genId('usr'),
+      name: cleanName,
+      avatar: avatar || '🧑‍🍳',
+      role: String(role || '').trim() || '獨立帳本',
+      createdAt: new Date().toISOString()
+    };
+
+    let initialData;
+    if (mode === 'seed') {
+      initialData = createSeedData();
+      initialData.meta.shopName = cleanName;
+    } else if (mode === 'copy_libs' && sourceState) {
+      initialData = createEmptyData();
+      initialData.meta.shopName = cleanName;
+      initialData.meta.currency = sourceState.meta?.currency || 'HK$';
+      initialData.meta.defaultTargetMargin = sourceState.meta?.defaultTargetMargin || 68;
+      initialData.meta.lowMarginAlertThreshold = sourceState.meta?.lowMarginAlertThreshold || 55;
+      initialData.meta.defaultPlatformFee = sourceState.meta?.defaultPlatformFee || 25;
+      initialData.ingredients = JSON.parse(JSON.stringify(sourceState.ingredients || []));
+      initialData.packaging = JSON.parse(JSON.stringify(sourceState.packaging || []));
+    } else {
+      initialData = createEmptyData();
+      initialData.meta.shopName = cleanName;
+      if (sourceState?.meta?.currency) initialData.meta.currency = sourceState.meta.currency;
+    }
+
+    usersState.users.push(newUser);
+    usersState.activeUserId = newUser.id;
+    saveUserData(newUser.id, initialData);
+    saveUsersState(usersState);
+    return { user: newUser, data: initialData };
+  }
+
+  function deleteUserProfile(usersState, userId) {
+    if (!usersState || usersState.users.length <= 1) return false;
+    usersState.users = usersState.users.filter((u) => u.id !== userId);
+    try {
+      localStorage.removeItem(userStorageKey(userId));
+    } catch (e) {}
+    if (usersState.activeUserId === userId) {
+      usersState.activeUserId = usersState.users[0].id;
+    }
+    saveUsersState(usersState);
+    return true;
+  }
+
+  function loadState() {
+    const usersState = loadUsersState();
+    const active = getActiveUser(usersState);
+    return loadUserData(active ? active.id : 'usr-default');
   }
 
   function normalizeState(data) {
@@ -2874,6 +3411,8 @@ html[data-theme="dark"] .cost-mini-box.total {
 
   global.BakeryData = {
     STORAGE_KEY,
+    USERS_KEY,
+    USER_AVATARS,
     UI_PREFS_KEY,
     DEFAULT_UI_PREFS,
     INGREDIENT_CATEGORIES,
@@ -2885,6 +3424,13 @@ html[data-theme="dark"] .cost-mini-box.total {
     EXPENSE_CATEGORIES,
     createSeedData,
     createEmptyData,
+    loadUsersState,
+    saveUsersState,
+    getActiveUser,
+    loadUserData,
+    saveUserData,
+    createUserProfile,
+    deleteUserProfile,
     loadState,
     normalizeState,
     saveState,
@@ -3749,7 +4295,7 @@ html[data-theme="dark"] .cost-mini-box.total {
 </styleSheet>`;
   }
 
-  function exportWorkbook(state) {
+  function exportWorkbook(state, userLabel) {
     const calc = BakeryCalc.calcAll(state);
     const cur = state.meta.currency || 'HK$';
     const H = (text) => ({ v: text, s: 1 });
@@ -3937,7 +4483,8 @@ html[data-theme="dark"] .cost-mini-box.total {
       type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'
     });
     const stamp = BakeryCalc.todayLocal();
-    const filename = `${state.meta.shopName || 'BakeCalc'}_成本記帳表_${stamp}.xlsx`;
+    const label = userLabel || state.meta.shopName || 'BakeCalc';
+    const filename = `BakeCalc_${label}_成本記帳表_${stamp}.xlsx`;
     triggerDownload(blob, filename);
   }
 
@@ -5646,11 +6193,17 @@ html[data-theme="dark"] .cost-mini-box.total {
     };
   })();
 
+  const _initialUsers = BakeryData.loadUsersState();
+  const _initialActive = BakeryData.getActiveUser(_initialUsers);
+
   const app = {
-    state: BakeryData.loadState(),
+    usersState: _initialUsers,
+    state: BakeryData.loadUserData(_initialActive ? _initialActive.id : 'usr-default'),
     uiPrefs: BakeryData.loadUiPrefs(),
     ui: {
       activeTab: 'dashboard',
+      settingsTab: 'ui',
+      newUserAvatar: '🧑‍🍳',
       ingSearch: '',
       ingCategory: 'all',
       pkgSearch: '',
@@ -5663,6 +6216,31 @@ html[data-theme="dark"] .cost-mini-box.total {
       ledgerMonth: '',
       ledgerType: 'all',
       excelImportTarget: 'ingredients'
+    },
+
+    getActiveUser() {
+      return BakeryData.getActiveUser(this.usersState) || {
+        id: 'usr-default',
+        name: '主店帳本',
+        avatar: '👩‍🍳',
+        role: '店主'
+      };
+    },
+
+    switchUser(userId) {
+      if (!this.usersState.users.some((u) => u.id === userId)) return;
+      this.usersState.activeUserId = userId;
+      BakeryData.saveUsersState(this.usersState);
+      this.state = BakeryData.loadUserData(userId);
+      this.ui.selectedDoughId = null;
+      this.ui.selectedProductId = null;
+      this.ui.ledgerMonth = '';
+      this.render();
+      if (document.getElementById('settingsDrawerBackdrop')?.classList.contains('open')) {
+        this.renderSettingsDrawer();
+      }
+      const active = this.getActiveUser();
+      this.toast(`已切換至「${active.avatar} ${active.name}」的獨立帳本`, 'success');
     },
 
     init() {
@@ -5679,6 +6257,13 @@ html[data-theme="dark"] .cost-mini-box.total {
       root.dataset.density = p.density || 'comfortable';
       root.dataset.guides = p.showGuides === false ? 'off' : 'on';
       root.dataset.readonly = p.readOnlyMode ? 'on' : 'off';
+      root.dataset.sidebar = p.sidebarCollapsed ? 'collapsed' : 'expanded';
+
+      const collapseBtn = document.getElementById('sidebarCollapseBtn');
+      if (collapseBtn) {
+        collapseBtn.textContent = p.sidebarCollapsed ? '»' : '«';
+        collapseBtn.title = p.sidebarCollapsed ? '展開側邊欄' : '收合側邊欄';
+      }
 
       const roPill = document.getElementById('readonlyQuickPill');
       if (roPill) {
@@ -5706,7 +6291,8 @@ html[data-theme="dark"] .cost-mini-box.total {
       }
     },
 
-    openSettingsDrawer() {
+    openSettingsDrawer(tab = 'ui') {
+      this.ui.settingsTab = tab === 'users' ? 'users' : 'ui';
       this.renderSettingsDrawer();
       document.getElementById('settingsDrawerBackdrop').classList.add('open');
     },
@@ -5716,10 +6302,114 @@ html[data-theme="dark"] .cost-mini-box.total {
     },
 
     renderSettingsDrawer() {
-      const p = this.uiPrefs;
-      const m = this.state.meta;
+      const tab = this.ui.settingsTab || 'ui';
+      document.querySelectorAll('#settingsDrawerTabs .drawer-tab').forEach((btn) => {
+        btn.classList.toggle('active', btn.dataset.settingsTab === tab);
+      });
+      const resetBtn = document.getElementById('btnResetUiPrefs');
+      if (resetBtn) resetBtn.style.display = tab === 'ui' ? 'inline-flex' : 'none';
+
       const body = document.getElementById('settingsDrawerBody');
       if (!body) return;
+
+      if (tab === 'users') {
+        const activeUser = this.getActiveUser();
+        const users = this.usersState.users || [];
+        const userRowsHtml = users
+          .map((u) => {
+            const isCurrent = u.id === activeUser.id;
+            const uData = isCurrent ? this.state : BakeryData.loadUserData(u.id);
+            const summary = `原料 ${uData.ingredients.length} · 產品 ${uData.products.length} · 記帳 ${uData.ledger.length}`;
+            return `
+              <div class="user-row ${isCurrent ? 'active' : ''}">
+                <span class="user-row-avatar">${esc(u.avatar || '🧑‍🍳')}</span>
+                <div class="user-row-info">
+                  <div class="user-row-name">${esc(u.name)} ${isCurrent ? '<span class="tag tag-amber" style="margin-left:4px;">使用中</span>' : ''}</div>
+                  <div class="user-row-sub">${esc(u.role || '獨立帳本')} · ${summary}</div>
+                </div>
+                <div style="display:flex;gap:4px;flex-shrink:0;">
+                  ${!isCurrent ? `<button type="button" class="btn btn-primary btn-xs" data-user-switch="${esc(u.id)}">切換</button>` : ''}
+                  ${users.length > 1 ? `<button type="button" class="btn btn-danger-ghost btn-xs" data-user-delete="${esc(u.id)}" title="刪除此用戶與獨立資料">🗑️</button>` : ''}
+                </div>
+              </div>`;
+          })
+          .join('');
+
+        body.innerHTML = `
+          <div>
+            <h4 class="pref-section-title">目前使用中用戶（資料獨立計算）</h4>
+            <div class="user-active-box">
+              <div style="display:flex;align-items:center;gap:10px;">
+                <span class="user-row-avatar" style="width:40px;height:40px;font-size:22px;">${esc(activeUser.avatar || '👩‍🍳')}</span>
+                <div style="flex:1;min-width:0;">
+                  <div style="font-weight:700;font-size:14.5px;">${esc(activeUser.name)}</div>
+                  <div style="font-size:11.5px;color:var(--text-secondary);">原料 ${this.state.ingredients.length} · 包材 ${this.state.packaging.length} · 產品 ${this.state.products.length} · 記帳 ${this.state.ledger.length}</div>
+                </div>
+              </div>
+              <div style="display:grid;grid-template-columns:1.3fr 1fr;gap:8px;">
+                <div class="form-field">
+                  <label>用戶名稱</label>
+                  <input class="form-control" data-active-user-field="name" value="${esc(activeUser.name)}" />
+                </div>
+                <div class="form-field">
+                  <label>身份 / 標籤</label>
+                  <input class="form-control" data-active-user-field="role" value="${esc(activeUser.role || '')}" placeholder="如 店主 / 分店" />
+                </div>
+              </div>
+              <div class="form-field">
+                <label>頭像圖示</label>
+                <div class="avatar-picker">
+                  ${BakeryData.USER_AVATARS.map(
+                    (av) => `<button type="button" class="avatar-opt ${activeUser.avatar === av ? 'active' : ''}" data-active-user-avatar="${av}">${av}</button>`
+                  ).join('')}
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <h4 class="pref-section-title">切換用戶帳本（共 ${users.length} 個獨立用戶）</h4>
+            <div class="user-list">${userRowsHtml}</div>
+          </div>
+
+          <div>
+            <h4 class="pref-section-title">＋ 新增獨立用戶</h4>
+            <div class="create-user-box">
+              <div class="form-field">
+                <label>選擇頭像</label>
+                <div class="avatar-picker">
+                  ${BakeryData.USER_AVATARS.map(
+                    (av) => `<button type="button" class="avatar-opt ${this.ui.newUserAvatar === av ? 'active' : ''}" data-new-user-avatar="${av}">${av}</button>`
+                  ).join('')}
+                </div>
+              </div>
+              <div style="display:grid;grid-template-columns:1.3fr 1fr;gap:8px;">
+                <div class="form-field">
+                  <label>新用戶名稱 *</label>
+                  <input class="form-control" id="newUserNameInput" placeholder="如：旺角分店、研發測試" />
+                </div>
+                <div class="form-field">
+                  <label>身份 / 標籤</label>
+                  <input class="form-control" id="newUserRoleInput" placeholder="如：分店 / 烘焙師" />
+                </div>
+              </div>
+              <div class="form-field">
+                <label>初始資料建立方式</label>
+                <select class="form-control" id="newUserModeSelect">
+                  <option value="copy_libs" selected>複製目前用戶的原料庫與包材庫（推薦，免重輸進貨價）</option>
+                  <option value="empty">建立全新空白帳本</option>
+                  <option value="seed">載入完整烘焙店示範資料</option>
+                </select>
+              </div>
+              <button type="button" class="btn btn-primary" id="btnCreateUser">＋ 建立並切換至此用戶</button>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      const p = this.uiPrefs;
+      const m = this.state.meta;
 
       body.innerHTML = `
         <div>
@@ -5843,10 +6533,11 @@ html[data-theme="dark"] .cost-mini-box.total {
     },
 
     persist(silent = true) {
-      BakeryData.saveState(this.state);
+      const active = this.getActiveUser();
+      BakeryData.saveUserData(active.id, this.state);
       const statusEl = document.getElementById('saveStatus');
       if (statusEl) {
-        statusEl.textContent = '● 已自動儲存於本機';
+        statusEl.textContent = '● 已自動儲存';
       }
       this.updateBadges();
       if (!silent) this.toast('資料已儲存', 'success');
@@ -5877,6 +6568,11 @@ html[data-theme="dark"] .cost-mini-box.total {
       setTxt('badge-fixed', (this.state.fixedCosts.items || []).length);
       setTxt('badge-ledger', this.state.ledger.length);
       setTxt('shopNameDisplay', this.state.meta.shopName || 'BakeCalc');
+
+      const active = this.getActiveUser();
+      setTxt('sidebarUserAvatar', active.avatar || '👩‍🍳');
+      setTxt('sidebarUserName', active.name || '主店帳本');
+      setTxt('sidebarUserRole', `${active.role || '獨立帳本'} · ${this.usersState.users.length}用戶`);
     },
 
     switchTab(tab) {
@@ -5884,6 +6580,14 @@ html[data-theme="dark"] .cost-mini-box.total {
       this.ui.activeTab = tab;
       document.querySelectorAll('#sidebarNav .nav-item').forEach((btn) => {
         btn.classList.toggle('active', btn.dataset.tab === tab);
+      });
+      const isPrimaryMobile = ['dashboard', 'products', 'ledger'].includes(tab);
+      document.querySelectorAll('#mobileBottomNav .mb-item').forEach((btn) => {
+        if (btn.dataset.mbTab) {
+          btn.classList.toggle('active', btn.dataset.mbTab === tab);
+        } else if (btn.dataset.mbAction === 'more') {
+          btn.classList.toggle('active', !isPrimaryMobile);
+        }
       });
       this.closeMobileSidebar();
       this.render();
@@ -6221,13 +6925,19 @@ html[data-theme="dark"] .cost-mini-box.total {
     },
 
     openBackupModal() {
+      const activeUser = this.getActiveUser();
       this.openModal({
-        title: '店舖設定 · 匯入匯出與備份',
+        title: `匯入匯出與備份（${activeUser.avatar} ${activeUser.name}）`,
         wide: true,
         bodyHtml: `
           <div style="display:flex;flex-direction:column;gap:18px;">
+            <div class="guide-banner" style="margin:0;">
+              <span class="guide-banner-icon">${esc(activeUser.avatar)}</span>
+              <div>目前操作對象：<strong>${esc(activeUser.name)}</strong>（獨立帳本）。所有匯出、匯入、還原或清空只會影響此用戶，絕不影響其他用戶的資料。</div>
+            </div>
+
             <div class="card" style="padding:16px;">
-              <h4 style="margin:0 0 12px;">🏪 店舖基本設定</h4>
+              <h4 style="margin:0 0 12px;">🏪 本用戶店舖設定</h4>
               <div class="form-grid">
                 <div class="form-field">
                   <label>烘焙店名稱</label>
@@ -6284,8 +6994,8 @@ html[data-theme="dark"] .cost-mini-box.total {
       };
 
       document.getElementById('modalExportExcelBtn').onclick = () => {
-        BakeryXlsx.exportWorkbook(this.state);
-        this.toast('已匯出完整 Excel (.xlsx) 檔案', 'success');
+        BakeryXlsx.exportWorkbook(this.state, this.getActiveUser().name);
+        this.toast('已匯出目前用戶的 Excel (.xlsx) 檔案', 'success');
       };
 
       document.getElementById('modalImportIngBtn').onclick = () => {
@@ -6301,9 +7011,10 @@ html[data-theme="dark"] .cost-mini-box.total {
       document.getElementById('exportJsonBtn').onclick = () => {
         const blob = new Blob([JSON.stringify(this.state, null, 2)], { type: 'application/json' });
         const stamp = BakeryCalc.todayLocal();
-        const filename = `${this.state.meta.shopName || 'BakeCalc'}_backup_${stamp}.json`;
+        const uName = this.getActiveUser().name || this.state.meta.shopName || 'BakeCalc';
+        const filename = `BakeCalc_${uName}_backup_${stamp}.json`;
         BakeryXlsx.triggerDownload(blob, filename);
-        this.toast('已下載 JSON 完整備份檔', 'success');
+        this.toast('已下載目前用戶的 JSON 備份檔', 'success');
       };
 
       document.getElementById('importJsonBtn').onclick = () => {
@@ -6390,6 +7101,42 @@ html[data-theme="dark"] .cost-mini-box.total {
         }
       });
 
+      // Desktop sidebar collapse toggle
+      const collapseBtn = document.getElementById('sidebarCollapseBtn');
+      if (collapseBtn) {
+        collapseBtn.onclick = () => {
+          this.updateUiPref('sidebarCollapsed', !this.uiPrefs.sidebarCollapsed);
+        };
+      }
+
+      // Sidebar User Switcher & mini Users button -> open Settings Drawer on Users tab
+      document.getElementById('sidebarUserCard').onclick = () => {
+        this.closeMobileSidebar();
+        this.openSettingsDrawer('users');
+      };
+      const sidebarUsersBtn = document.getElementById('btnSidebarUsers');
+      if (sidebarUsersBtn) {
+        sidebarUsersBtn.onclick = () => {
+          this.closeMobileSidebar();
+          this.openSettingsDrawer('users');
+        };
+      }
+
+      // Mobile Bottom Quick Tab Bar
+      const mobileBottomNav = document.getElementById('mobileBottomNav');
+      if (mobileBottomNav) {
+        mobileBottomNav.addEventListener('click', (e) => {
+          const btn = e.target.closest('.mb-item');
+          if (!btn) return;
+          if (btn.dataset.mbTab) {
+            this.switchTab(btn.dataset.mbTab);
+          } else if (btn.dataset.mbAction === 'more') {
+            document.getElementById('sidebar').classList.add('open');
+            document.getElementById('sidebarOverlay').classList.add('open');
+          }
+        });
+      }
+
       // Mobile sidebar toggle
       document.getElementById('mobileMenuBtn').onclick = () => {
         document.getElementById('sidebar').classList.add('open');
@@ -6398,7 +7145,13 @@ html[data-theme="dark"] .cost-mini-box.total {
       document.getElementById('sidebarOverlay').onclick = () => this.closeMobileSidebar();
 
       // Topbar Settings & Read-Only unlock
-      document.getElementById('btnOpenSettings').onclick = () => this.openSettingsDrawer();
+      document.getElementById('btnOpenSettings').onclick = () => this.openSettingsDrawer('ui');
+      document.getElementById('settingsDrawerTabs').addEventListener('click', (e) => {
+        const tabBtn = e.target.closest('[data-settings-tab]');
+        if (!tabBtn) return;
+        this.ui.settingsTab = tabBtn.dataset.settingsTab;
+        this.renderSettingsDrawer();
+      });
       document.getElementById('readonlyQuickPill').onclick = () => {
         this.updateUiPref('readOnlyMode', false);
         this.toast('已解除唯讀鎖定，現在可以修改內容');
@@ -6419,10 +7172,88 @@ html[data-theme="dark"] .cost-mini-box.total {
         const seg = e.target.closest('[data-pref-key]');
         if (seg) {
           this.updateUiPref(seg.dataset.prefKey, seg.dataset.prefVal);
+          return;
+        }
+        const avActive = e.target.closest('[data-active-user-avatar]');
+        if (avActive) {
+          const u = this.getActiveUser();
+          u.avatar = avActive.dataset.activeUserAvatar;
+          BakeryData.saveUsersState(this.usersState);
+          this.updateBadges();
+          this.renderSettingsDrawer();
+          return;
+        }
+        const avNew = e.target.closest('[data-new-user-avatar]');
+        if (avNew) {
+          this.ui.newUserAvatar = avNew.dataset.newUserAvatar;
+          this.renderSettingsDrawer();
+          return;
+        }
+        const sw = e.target.closest('[data-user-switch]');
+        if (sw) {
+          this.switchUser(sw.dataset.userSwitch);
+          return;
+        }
+        const del = e.target.closest('[data-user-delete]');
+        if (del) {
+          const targetId = del.dataset.userDelete;
+          const targetUser = this.usersState.users.find((u) => u.id === targetId);
+          if (!targetUser) return;
+          if (!confirm(`⚠️ 確定要刪除用戶「${targetUser.name}」以及該用戶名下的所有原料、配方與記帳資料嗎？\n（此動作無法復原，不影響其他用戶）`)) return;
+          const wasActive = targetId === this.usersState.activeUserId;
+          BakeryData.deleteUserProfile(this.usersState, targetId);
+          if (wasActive) {
+            this.state = BakeryData.loadUserData(this.usersState.activeUserId);
+            this.ui.selectedDoughId = null;
+            this.ui.selectedProductId = null;
+            this.ui.ledgerMonth = '';
+          }
+          this.render();
+          this.renderSettingsDrawer();
+          this.toast(`已刪除用戶「${targetUser.name}」`);
+          return;
+        }
+        if (e.target.closest('#btnCreateUser')) {
+          const nameInput = document.getElementById('newUserNameInput');
+          const roleInput = document.getElementById('newUserRoleInput');
+          const modeSelect = document.getElementById('newUserModeSelect');
+          const name = String(nameInput?.value || '').trim();
+          if (!name) {
+            this.toast('請輸入新用戶名稱', 'error');
+            nameInput?.focus();
+            return;
+          }
+          const created = BakeryData.createUserProfile(this.usersState, {
+            name,
+            avatar: this.ui.newUserAvatar,
+            role: roleInput?.value || '',
+            mode: modeSelect?.value || 'copy_libs',
+            sourceState: this.state
+          });
+          this.state = created.data;
+          this.ui.selectedDoughId = null;
+          this.ui.selectedProductId = null;
+          this.ui.ledgerMonth = '';
+          this.render();
+          this.renderSettingsDrawer();
+          this.feedback('success', true);
+          this.toast(`已建立並切換至「${created.user.avatar} ${created.user.name}」`, 'success');
         }
       });
       document.getElementById('settingsDrawerBody').addEventListener('change', (e) => {
         const t = e.target;
+        if (t.dataset.activeUserField) {
+          const u = this.getActiveUser();
+          const f = t.dataset.activeUserField;
+          const val = String(t.value || '').trim();
+          if (f === 'name' && !val) return;
+          u[f] = val;
+          BakeryData.saveUsersState(this.usersState);
+          this.updateBadges();
+          this.renderSettingsDrawer();
+          this.toast('已更新用戶資料', 'success');
+          return;
+        }
         if (t.dataset.prefToggle) {
           this.updateUiPref(t.dataset.prefToggle, Boolean(t.checked));
           if (t.dataset.prefToggle === 'readOnlyMode') {
@@ -6440,7 +7271,7 @@ html[data-theme="dark"] .cost-mini-box.total {
           if (['lowMarginAlertThreshold', 'defaultTargetMargin', 'defaultPlatformFee'].includes(key)) {
             this.state.meta[key] = Math.max(0, BakeryCalc.num(t.value, 0));
           } else {
-            this.state.meta[key] = String(t.value || '').trim() || (key === 'shopName' ? '我的烘焙店' : 'HK$');
+            this.state.meta[key] = String(t.value || '').trim() || (key === 'shopName' ? 'BakeCalc' : 'HK$');
           }
           this.persist();
           this.render();
@@ -6450,8 +7281,8 @@ html[data-theme="dark"] .cost-mini-box.total {
 
       // Footer buttons
       document.getElementById('btnExportExcel').onclick = () => {
-        BakeryXlsx.exportWorkbook(this.state);
-        this.toast('已匯出完整 Excel (.xlsx) 檔案', 'success');
+        BakeryXlsx.exportWorkbook(this.state, this.getActiveUser().name);
+        this.toast('已匯出目前用戶的 Excel (.xlsx) 檔案', 'success');
       };
       document.getElementById('btnBackupModal').onclick = () => this.openBackupModal();
       document.getElementById('btnHelpModal').onclick = () => this.openHelpModal();
